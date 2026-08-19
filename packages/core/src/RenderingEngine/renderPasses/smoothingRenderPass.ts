@@ -1,5 +1,6 @@
 import vtkConvolution2DPass from '@kitware/vtk.js/Rendering/OpenGL/Convolution2DPass';
 import vtkForwardPass from '@kitware/vtk.js/Rendering/OpenGL/ForwardPass';
+import type { vtkRenderPass } from '@kitware/vtk.js/Rendering/SceneGraph/RenderPass';
 
 /**
  * Creates a GPU-based convolution pass for image smoothing.
@@ -9,10 +10,12 @@ import vtkForwardPass from '@kitware/vtk.js/Rendering/OpenGL/ForwardPass';
  * and softening edges. The intensity parameter controls the strength of the smoothing effect.
  *
  * @param intensity - Smoothing intensity (0 = no smoothing, positive values = more smoothing)
- * @returns vtkConvolution2DPass configured for image smoothing (Gaussian blur)
+ * @returns the render pass to draw with: a vtkConvolution2DPass
+ * configured for image smoothing (Gaussian blur), or a plain vtkForwardPass
+ * when the intensity is zero
  */
 function createSmoothingRenderPass(intensity: number) {
-  let renderPass = vtkForwardPass.newInstance();
+  let renderPass: vtkRenderPass = vtkForwardPass.newInstance();
 
   if (intensity > 0) {
     const convolutionPass = vtkConvolution2DPass.newInstance();

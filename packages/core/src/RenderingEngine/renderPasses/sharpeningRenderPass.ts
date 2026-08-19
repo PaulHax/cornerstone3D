@@ -1,5 +1,6 @@
 import vtkConvolution2DPass from '@kitware/vtk.js/Rendering/OpenGL/Convolution2DPass';
 import vtkForwardPass from '@kitware/vtk.js/Rendering/OpenGL/ForwardPass';
+import type { vtkRenderPass } from '@kitware/vtk.js/Rendering/SceneGraph/RenderPass';
 
 /**
  * Creates a GPU-based edge enhancement convolution pass for image sharpening.
@@ -9,10 +10,12 @@ import vtkForwardPass from '@kitware/vtk.js/Rendering/OpenGL/ForwardPass';
  * effectively enhancing the edges in the image.
  *
  * @param intensity - Sharpening intensity (0 = no sharpening, higher values = more sharpening)
- * @returns vtkConvolution2DPass configured for edge enhancement
+ * @returns the render pass to draw with: a vtkConvolution2DPass
+ * configured for edge enhancement, or a plain vtkForwardPass when the
+ * intensity is zero
  */
 function createSharpeningRenderPass(intensity: number) {
-  let renderPass = vtkForwardPass.newInstance();
+  let renderPass: vtkRenderPass = vtkForwardPass.newInstance();
 
   if (intensity > 0) {
     const convolutionPass = vtkConvolution2DPass.newInstance();
