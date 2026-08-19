@@ -1288,7 +1288,6 @@ class Viewport {
 
     // Here to let parallel/distributed compositing intercept
     // and do the right thing.
-    // @ts-expect-error
     renderer.invokeEvent(RESET_CAMERA_EVENT);
 
     this.triggerCameraModifiedEventIfNecessary(previousCamera, modifiedCamera);
